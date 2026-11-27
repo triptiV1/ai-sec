@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripti Vishwakarma | AI Engineer &amp; ML Scientist</title>
+  <meta name="description" content="Tripti Vishwakarma — AI Engineer, ML Engineer &amp; Data Scientist. Building production RAG pipelines, LoRA fine-tuned LLMs, PyTorch transformers, and agentic systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #090b10;
+      --bg2:       #10131c;
+      --bg3:       #171c28;
+      --border:    rgba(255,255,255,0.08);
+      --text:      #e8edf5;
+      --muted:     #8a95ad;
+      --accent:    #38bdf8;
+      --accent2:   #818cf8;
+      --green:     #34d399;
+      --radius:    14px;
+      --font:      'Inter', system-ui, sans-serif;
+      --mono:      'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9,11,16,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand {
+      font-family: var(--mono); font-weight: 600; font-size: 0.95rem;
+      color: var(--text);
+    }
+    .nav-brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.88rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    #hero {
+      position: relative; overflow: hidden;
+      padding: 96px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-glow {
+      position: absolute; top: -180px; left: -120px; width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(56,189,248,0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute; bottom: -200px; right: -120px; width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(129,140,248,0.14), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(52,211,153,0.08);
+      border: 1px solid rgba(52,211,153,0.28);
+      font-size: 0.78rem; color: var(--green); font-family: var(--mono);
+      margin-bottom: 22px;
+    }
+    .hero-badge span {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 700px; font-size: 1.05rem; color: var(--muted);
+      margin-bottom: 30px;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff;
+      box-shadow: 0 8px 24px rgba(56,189,248,0.22);
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 500; font-size: 0.9rem;
+      background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+    .btn-secondary:hover { border-color: rgba(56,189,248,0.4); }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px; padding-top: 28px; border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-size: 1.65rem; font-weight: 800; font-family: var(--mono);
+      color: var(--accent);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 76px 0; border-bottom: 1px solid var(--border); }
+    .section-tag {
+      font-family: var(--mono); font-size: 0.75rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .section-desc { color: var(--muted); max-width: 680px; margin-bottom: 36px; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 14px; font-size: 0.96rem; }
+    .about-text strong { color: var(--text); }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag {
+      font-family: var(--mono); font-size: 0.75rem; padding: 5px 11px;
+      border-radius: 999px; background: var(--bg2); border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .about-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .about-card-title {
+      font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 18px;
+    }
+    .edu-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-degree { font-weight: 600; font-size: 0.93rem; }
+    .edu-school { color: var(--muted); font-size: 0.83rem; }
+    .edu-badge {
+      display: inline-block; margin-top: 4px; font-family: var(--mono);
+      font-size: 0.72rem; color: var(--green);
+    }
+
+    /* Experience */
+    .exp-list { display: flex; flex-direction: column; gap: 22px; }
+    .exp-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .exp-card.highlight { border-color: rgba(56,189,248,0.28); }
+    .exp-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .exp-company-row { display: flex; align-items: center; gap: 12px; }
+    .exp-logo {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--bg3);
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    }
+    .exp-company { font-weight: 700; font-size: 1.08rem; }
+    .exp-role { color: var(--accent); font-size: 0.88rem; font-weight: 500; }
+    .exp-date { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+    .exp-body ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    .exp-body li { margin-bottom: 9px; }
+    .exp-body strong { color: var(--text); }
+    .exp-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .stack-tag {
+      font-family: var(--mono); font-size: 0.72rem; padding: 4px 10px;
+      border-radius: 6px; background: var(--bg3); color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .project-card:hover { border-color: rgba(56,189,248,0.35); transform: translateY(-2px); }
+    .project-type {
+      font-family: var(--mono); font-size: 0.72rem; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    .project-name { font-weight: 700; font-size: 1.04rem; margin-bottom: 10px; }
+    .project-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 16px; }
+    .project-metric { display: flex; flex-wrap: wrap; gap: 8px; }
+    .metric-pill {
+      font-family: var(--mono); font-size: 0.72rem; padding: 4px 10px;
+      border-radius: 999px; background: rgba(52,211,153,0.1);
+      color: var(--green); border: 1px solid rgba(52,211,153,0.22);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .skill-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .skill-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 14px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-tag {
+      font-family: var(--mono); font-size: 0.73rem; padding: 4px 9px;
+      border-radius: 6px; background: var(--bg3); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Contact & Footer */
+    .contact-inner { text-align: center; max-width: 640px; margin: 0 auto; }
+    .contact-inner .section-desc { margin: 0 auto 28px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .contact-link {
+      padding: 10px 18px; border-radius: 10px; background: var(--bg2);
+      border: 1px solid var(--border); font-size: 0.88rem;
+    }
+    .contact-link:hover { border-color: rgba(56,189,248,0.4); }
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.82rem; }
+
+    /* Animation */
+    .fade-up { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 780px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-brand">tripti<span>.ml</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">ML Systems</a>
+      <a href="#skills">Stack</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container hero-inner">
+    <div class="hero-badge">
+      <span></span> Open to ML Engineer, AI Engineer &amp; Applied Scientist roles
+    </div>
+    <h1>
+      <span class="gradient-text">Hi, I'm Tripti.</span><br/>
+      I engineer production ML &amp; LLM systems.
+    </h1>
+    <p class="hero-sub">
+      AI Engineer &amp; Data Scientist based in Seattle with <strong>3+ years of hands-on experience</strong> building,
+      fine-tuning, and deploying <strong>RAG architectures, LoRA-tuned LLMs, PyTorch transformers, and agentic pipelines</strong>
+      at <strong>Cisco</strong> and <strong>KarmaLabs</strong>. MS in AI/ML · PhD candidate in Data Science.
+    </p>
+    <div class="hero-actions">
+      <a href="https://github.com/triptiV1" target="_blank" class="btn-primary">
+        🐙 GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/tripti-vishwakarma" target="_blank" class="btn-secondary">
+        ↗ LinkedIn
+      </a>
+      <a href="https://gotfaangd.ai" target="_blank" class="btn-secondary">
+        🚀 gotfaangd.ai
+      </a>
+      <a href="mailto:tripti.vishwakarma@gmail.com" class="btn-secondary">
+        ✉ Email
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">60%→94%</div>
+        <div class="stat-label">RAG Retrieval Hit Rate</div>
+      </div>
+      <div>
+        <div class="stat-num">-40%</div>
+        <div class="stat-label">Inference Latency Cut</div>
+      </div>
+      <div>
+        <div class="stat-num">92.4%</div>
+        <div class="stat-label">85M-Param Transformer Acc</div>
+      </div>
+      <div>
+        <div class="stat-num">4.1M+</div>
+        <div class="stat-label">Records Indexed in FAISS</div>
+      </div>
+      <div>
+        <div class="stat-num">&lt;900ms</div>
+        <div class="stat-label">Streaming Voice Pipeline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <div class="section-tag">About</div>
+        <h2>Applied ML from training loop to production API.</h2>
+        <p>I focus on the engineering and modeling challenges that turn brittle LLM prototypes into reliable, measurable production systems—hybrid vector retrieval, parameter-efficient fine-tuning (LoRA/QLoRA), automated RAGAS evaluation harnesses, and low-latency inference routing.</p>
+        <p>At <strong>Cisco</strong>, I engineered multi-LLM routing, hybrid FAISS/pgvector + Cohere re-ranking pipelines, and AST + code-embedding vulnerability detection across <strong>80,000+ users</strong> and <strong>8M+ quarterly queries</strong>.</p>
+        <p>At <strong>KarmaLabs</strong>, I built <strong>gotfaangd.ai</strong> and <strong>littletomatoes.ai</strong> end-to-end—combining Whisper ASR, async FastAPI WebSockets, LangGraph state machines, LoRA-tuned open-weight models (Llama-3-8B, Mistral-7B), and FAISS semantic retrieval.</p>
+        <div class="about-tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">Hybrid RAG</span>
+          <span class="tag">LoRA / QLoRA</span>
+          <span class="tag">FAISS / pgvector</span>
+          <span class="tag">RAGAS Eval</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">LangGraph / MCP</span>
+        </div>
+      </div>
+      <div class="about-card fade-up">
+        <div class="about-card-title">Education &amp; Credentials</div>
+        <div class="edu-item">
+          <div class="edu-degree">PhD in Data Science</div>
+          <div class="edu-school">Northcentral University</div>
+          <div class="edu-badge">In Progress</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">MS in Artificial Intelligence &amp; Machine Learning</div>
+          <div class="edu-school">Colorado State University</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">BSc in Computer Science</div>
+          <div class="edu-school">Pt. Ravishankar Shukla University</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Certifications</div>
+          <div class="edu-school">AWS Certified Machine Learning / Cloud Foundations · Deep Learning Specialization · Python for Data Science</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-tag">Experience</div>
+    <h2>Production ML &amp; AI Engineering.</h2>
+    <p class="section-desc">3+ years building, fine-tuning, evaluating, and scaling ML and LLM systems in production.</p>
+
+    <div class="exp-list fade-up">
+      <div class="exp-card highlight">
+        <div class="exp-header">
+          <div class="exp-company-row">
+            <div class="exp-logo">🚀</div>
+            <div>
+              <div class="exp-company">KarmaLabs LLC</div>
+              <div class="exp-role">AI Applied Scientist / ML Engineer</div>
+            </div>
+          </div>
+          <div class="exp-date">Aug 2026 – Present · Seattle, WA</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li><strong>gotfaangd.ai (Multimodal Evaluation Pipeline):</strong> Built real-time Whisper ASR + streaming FastAPI WebSockets + stateful LangGraph workflows serving <strong>100+ active candidates</strong> and <strong>500+ mock interviews</strong> at <strong>&lt;900ms latency</strong> while cutting inference costs by ~60% via tiered routing.</li>
+            <li><strong>LoRA / QLoRA Fine-Tuning:</strong> Fine-tuned open-source LLMs (<strong>Llama-3-8B, Mistral-7B</strong>) on structured technical rubrics for automated scoring of algorithmic efficiency, system design, and clarity.</li>
+            <li><strong>FAISS Semantic Retrieval:</strong> Built dense vector indexes matching candidate responses against benchmark solutions to drive adaptive follow-up probing.</li>
+            <li><strong>littletomatoes.ai:</strong> Built a real-time child-safe voice AI companion with automated content guardrail classifiers and comprehension tracking metrics.</li>
+          </ul>
+          <div class="exp-stack">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">PyTorch</span>
+            <span class="stack-tag">LoRA / QLoRA</span>
+            <span class="stack-tag">LangGraph</span>
+            <span class="stack-tag">FAISS</span>
+            <span class="stack-tag">Whisper</span>
+            <span class="stack-tag">FastAPI</span>
+            <span class="stack-tag">Docker</span>
+            <span class="stack-tag">Redis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-company-row">
+            <div class="exp-logo">🔵</div>
+            <div>
+              <div class="exp-company">Cisco</div>
+              <div class="exp-role">Data Scientist / AI Applied Scientist</div>
+            </div>
+          </div>
+          <div class="exp-date">Jan 2023 – Aug 2026 · Seattle, WA</div>
+        </div>
+        <div class="exp-body">
+          <ul>
+            <li><strong>Multi-LLM Routing Engine (CIRCUIT AI):</strong> Built intent-classification and semantic-complexity routing across GPT-4o, Claude 3.5 Sonnet, and Llama 3 for <strong>80,000+ employees</strong> (<strong>8M+ quarterly queries</strong>), cutting inference latency by <strong>40%</strong> and saving <strong>$1.2M+/yr</strong>.</li>
+            <li><strong>Hybrid RAG &amp; Automated Evaluation:</strong> Combined FAISS/pgvector dense retrieval, BM25, and Cohere neural re-ranking to lift hit rate from <strong>60% → 94%</strong>; built an automated <strong>RAGAS</strong> evaluation harness over 10,000+ benchmark queries plus uncertainty calibration fallbacks.</li>
+            <li><strong>Code Vulnerability Modeling (Project CodeGuard):</strong> Combined AST parsing with code embedding models and MCP cross-file data-flow analysis, reducing false-positive security alerts by <strong>82%</strong>; ran adversarial prompt-injection fuzzing aligned with OWASP LLM Top 10.</li>
+            <li><strong>Semantic Ranking &amp; ETL (Phenom AI):</strong> Built Sentence-Transformer cosine-similarity candidate matching and offline ranking evaluation (<strong>NDCG@10, Recall@K, MRR</strong>) with Python/SQL ETL pipelines.</li>
+          </ul>
+          <div class="exp-stack">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">PyTorch</span>
+            <span class="stack-tag">Hugging Face</span>
+            <span class="stack-tag">FAISS</span>
+            <span class="stack-tag">pgvector</span>
+            <span class="stack-tag">RAGAS</span>
+            <span class="stack-tag">MCP</span>
+            <span class="stack-tag">Azure AI Foundry</span>
+            <span class="stack-tag">AWS SageMaker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-tag">ML Systems &amp; Research</div>
+    <h2>Models &amp; pipelines I've built.</h2>
+    <p class="section-desc">End-to-end machine learning, deep learning, and retrieval systems from scratch.</p>
+    <div class="projects-grid fade-up">
+      <div class="project-card">
+        <div class="project-type">PyTorch · Transformer From Scratch</div>
+        <div class="project-name">Custom 6-Layer Transformer</div>
+        <div class="project-desc">Trained an 85M-parameter Transformer from scratch in PyTorch with multi-head self-attention, sinusoidal positional encodings, and custom BPE tokenization on 220K+ multi-turn dialogs.</div>
+        <div class="project-metric">
+          <span class="metric-pill">92.4% accuracy</span>
+          <span class="metric-pill">85M params</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">RAG · FAISS · Cybersecurity</div>
+        <div class="project-name">RAG Threat Intelligence Engine</div>
+        <div class="project-desc">Indexed 4.1M+ CVE/CWE security vulnerability records using Gemini + FAISS vector search and cosine similarity re-ranking for MITRE ATT&amp;CK incident triage.</div>
+        <div class="project-metric">
+          <span class="metric-pill">0.923 avg similarity</span>
+          <span class="metric-pill">40% faster triage</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">GNN · XGBoost · DeepChem</div>
+        <div class="project-name">Molecular Toxicology Predictor</div>
+        <div class="project-desc">QSAR toxicity prediction across 12 Tox21 biological assays benchmarking Random Forests, XGBoost, and Graph Convolution Networks with Bayesian tuning over 640+ configs.</div>
+        <div class="project-metric">
+          <span class="metric-pill">0.84 ROC-AUC</span>
+          <span class="metric-pill">12 Tox21 assays</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-type">Computer Vision · TensorRT · Edge</div>
+        <div class="project-name">Automated Defect Inspection</div>
+        <div class="project-desc">Transfer-learning PyTorch ResNet pipeline for real-time manufacturing defect detection using TensorRT 8-bit quantization and pruning on edge devices.</div>
+        <div class="project-metric">
+          <span class="metric-pill">96.5% F1-score</span>
+          <span class="metric-pill">-30% latency</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-tag">Technical Stack</div>
+    <h2>Tools &amp; frameworks.</h2>
+    <p class="section-desc">Core languages, modeling frameworks, evaluation suites, and MLOps infrastructure.</p>
+    <div class="skills-grid fade-up">
+      <div class="skill-card">
+        <div class="skill-title">🧠 ML &amp; Deep Learning</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Hugging Face</span>
+          <span class="skill-tag">Scikit-Learn</span>
+          <span class="skill-tag">XGBoost</span>
+          <span class="skill-tag">DeepChem</span>
+          <span class="skill-tag">LoRA / QLoRA</span>
+          <span class="skill-tag">Quantization</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">🔎 GenAI, RAG &amp; Agents</div>
+        <div class="skill-tags">
+          <span class="skill-tag">FAISS</span>
+          <span class="skill-tag">Pinecone</span>
+          <span class="skill-tag">pgvector</span>
+          <span class="skill-tag">Cohere Rerank</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">MCP</span>
+          <span class="skill-tag">Multi-LLM Routing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">📊 Evaluation &amp; Stats</div>
+        <div class="skill-tags">
+          <span class="skill-tag">RAGAS</span>
+          <span class="skill-tag">NDCG@10</span>
+          <span class="skill-tag">MRR</span>
+          <span class="skill-tag">ROC-AUC</span>
+          <span class="skill-tag">BERTScore</span>
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">Calibration</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-title">⚙️ MLOps &amp; Backend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">AWS SageMaker</span>
+          <span class="skill-tag">Azure AI Foundry</span>
+          <span class="skill-tag">MLflow</span>
+          <span class="skill-tag">Redis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner fade-up">
+      <div class="section-tag" style="justify-content:center;">Contact</div>
+      <h2>Let's connect.</h2>
+      <p class="section-desc">Open to Machine Learning Engineer, AI Engineer, and Applied Scientist roles in Seattle or remote.</p>
+      <div class="contact-links">
+        <a href="https://github.com/triptiV1" target="_blank" class="contact-link">🐙 GitHub</a>
+        <a href="https://www.linkedin.com/in/tripti-vishwakarma" target="_blank" class="contact-link">💼 LinkedIn</a>
+        <a href="https://medium.com/@tripti.vishwakarma" target="_blank" class="contact-link">✍️ Medium</a>
+        <a href="https://gotfaangd.ai" target="_blank" class="contact-link">🚀 gotfaangd.ai</a>
+        <a href="mailto:tripti.vishwakarma@gmail.com" class="contact-link">✉️ Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Tripti Vishwakarma · Seattle, WA</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
